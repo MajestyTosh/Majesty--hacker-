@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b09">
+<title>KNOW YOUR DRIVE | Discover. Compare. Vote.</title>
+<style>
+:root{--bg:#080b09;--panel:#111914;--panel2:#17221b;--green:#00ef78;--gold:#d6b34a;--muted:#a7b4aa;--line:#2a3a30}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:#f4f7f4;font-family:Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#080b09ee;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:16px 6%;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.logo{font-weight:900;letter-spacing:1.5px;font-size:20px}.logo span{color:var(--green)}
+nav{display:flex;gap:20px;flex-wrap:wrap}nav a{color:#e8eee9;text-decoration:none;font-size:14px}nav a:hover{color:var(--green)}
+.hero{padding:82px 7% 75px;text-align:center;background:radial-gradient(ellipse at 50% 10%,#163b27 0%,#0b1510 42%,var(--bg) 78%)}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:12px;font-weight:bold}
+.hero h1{font-size:clamp(38px,8vw,76px);line-height:1.02;margin:17px 0}.hero h1 span{color:var(--green)}
+.hero p{color:var(--muted);max-width:650px;margin:0 auto 25px;line-height:1.7}
+.btn{display:inline-block;border:0;border-radius:8px;padding:13px 18px;background:var(--green);color:#06130b;font-weight:800;cursor:pointer}
+.btn.gold{background:var(--gold)}.btn.secondary{background:transparent;color:var(--green);border:1px solid var(--green)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+section{padding:48px 7%;max-width:1400px;margin:auto}
+.section-head{margin-bottom:22px}.section-head h2{font-size:clamp(25px,4vw,34px);margin:0 0 8px}.section-head h2 span{color:var(--green)}.section-head p{color:var(--muted);margin:0;line-height:1.6}
+.controls{display:grid;grid-template-columns:minmax(0,2fr) minmax(180px,1fr);gap:12px}
+input,select{width:100%;padding:14px;border:1px solid var(--line);border-radius:8px;background:#101812;color:#f4f7f4;font-size:15px;outline:none}
+input:focus,select:focus{border-color:var(--green)}
+.status{color:var(--green);font-size:14px;min-height:22px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.card h3{color:var(--green);margin:7px 0 9px;overflow-wrap:anywhere}
+.card p{color:var(--muted);font-size:14px;line-height:1.5}
+.tag{font-size:11px;letter-spacing:1.5px;color:var(--gold);text-transform:uppercase}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.card-actions button{font-size:12px;padding:10px 12px}
+.empty{color:var(--muted);padding:24px;border:1px dashed var(--line);border-radius:10px;text-align:center;grid-column:1/-1}
+.compare-grid,.battle-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.panel h3{margin-top:0;color:var(--gold)}
+.compare-result{margin-top:16px;padding:17px;background:#101812;border-radius:9px;line-height:1.7;color:var(--muted)}
+.vote-number{font-size:32px;font-weight:900;color:var(--green);margin:12px 0}
+.note{font-size:12px;color:var(--muted);line-height:1.6}
+footer{border-top:1px solid var(--line);padding:30px 7%;text-align:center;color:var(--muted)}
+@media(max-width:650px){header{position:static}.controls,.compare-grid,.battle-grid{grid-template-columns:1fr}.hero{padding:65px 6%}nav{gap:13px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">KNOW <span>YOUR DRIVE</span></div>
+  <nav><a href="#explore">Explore</a><a href="#compare">Compare</a><a href="#battle">Vote</a></nav>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="eyebrow">DISCOVER. COMPARE. VOTE.</div>
+    <h1>KNOW YOUR <span>DRIVE.</span></h1>
+    <p>Your place to explore car manufacturers and models, compare your favourites, and join the conversation about the cars you love.</p>
+    <a class="btn" href="#explore" style="text-decoration:none">EXPLORE CARS</a>
+  </div>
+
+  <section id="explore">
+    <div class="section-head">
+      <h2>GLOBAL <span>CAR DATABASE</span></h2>
+      <p>Choose a manufacturer to load its available models, or search the manufacturer list. The catalogue is powered by the free NHTSA vPIC vehicle API.</p>
+    </div>
+    <div class="controls">
+      <input id="brandSearch" type="search" placeholder="Search manufacturer e.g. Toyota, BMW, Ford">
+      <select id="brandSelect"><option value="">Loading manufacturers…</option></select>
+    </div>
+    <input id="modelSearch" type="search" placeholder="Search models after selecting a manufacturer" style="margin-top:12px" disabled>
+    <div id="dbStatus" class="status" role="status">Connecting to the vehicle database…</div>
+    <div id="carResults" class="grid"><div class="empty">Manufacturers will appear here once loaded.</div></div>
+    <p class="note" style="margin-top:18px">Coverage note: NHTSA vPIC is based on vehicle information reported to the US National Highway Traffic Safety Administration. It is useful for discovery, but it does not contain every vehicle sold in every country or every historical model worldwide.</p>
+  </section>
+
+  <section id="compare">
+    <div class="section-head">
+      <h2>CAR <span>COMPARISON</span></h2>
+      <p>Select two models from the database to compare their names and manufacturers.</p>
+    </div>
+    <div class="compare-grid">
+      <div class="panel"><h3>CAR ONE</h3><select id="compareOne"><option value="">Choose first car</option></select></div>
+      <div class="panel"><h3>CAR TWO</h3><select id="compareTwo"><option value="">Choose second car</option></select></div>
+    </div>
+    <button class="btn gold" id="compareButton" style="margin-top:14px">COMPARE CARS</button>
+    <div id="compareResult" class="compare-result" aria-live="polite">Your comparison will appear here.</div>
+  </section>
+
+  <section id="battle">
+    <div class="section-head">
+      <h2>THE <span>COMMUNITY BATTLE</span></h2>
+      <p>Pick a side in this sample face-off.</p>
+    </div>
+    <div class="battle-grid">
+      <div class="panel">
+        <div class="tag">CONTENDER ONE</div><h3>BMW M3</h3><p class="note">A performance-focused sports sedan.</p>
+        <div class="vote-number" id="bmwVotes">0</div><div class="note">Demo votes on this device</div>
+        <button class="btn" id="voteBMW">VOTE BMW</button>
+      </div>
+      <div class="panel">
+        <div class="tag">CONTENDER TWO</div><h3>Mercedes-AMG C 63</h3><p class="note">A high-performance take on the C-Class.</p>
+        <div class="vote-number" id="mercVotes">0</div><div class="note">Demo votes on this device</div>
+        <button class="btn gold" id="voteMerc">VOTE MERCEDES</button>
+      </div>
+    </div>
+    <p id="voteStatus" class="status" aria-live="polite"></p>
+    <p class="note">Important: these are local demo votes saved in this browser only. To make votes visible to everyone, we will connect a secure shared database and add protections against repeat or fake voting.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="logo">KNOW <span>YOUR DRIVE</span></div>
+  <p>Discover. Compare. Vote.</p>
+  <p class="note">Vehicle data provided by NHTSA vPIC. KNOW YOUR DRIVE is an independent project.</p>
+</footer>
+
+<script>
+"use strict";
+const API = "https://vpic.nhtsa.dot.gov/api/vehicles/";
+const brandSearch = document.getElementById("brandSearch");
+const brandSelect = document.getElementById("brandSelect");
+const modelSearch = document.getElementById("modelSearch");
+const dbStatus = document.getElementById("dbStatus");
+const carResults = document.getElementById("carResults");
+const compareOne = document.getElementById("compareOne");
+const compareTwo = document.getElementById("compareTwo");
+const compareResult = document.getElementById("compareResult");
+
+let allMakes = [];
+let currentModels = [];
+let selectedCars = [];
+
+function setStatus(message){ dbStatus.textContent = message; }
+
+function renderMakes(list){
+  const previous = brandSelect.value;
+  brandSelect.innerHTML = '<option value="">Choose a manufacturer</option>';
+  list.forEach(make => {
+    const option = document.createElement("option");
+    option.value = make.MakeName;
+    option.textContent = make.MakeName;
+    brandSelect.appendChild(option);
+  });
+  if(list.some(make => make.MakeName === previous)) brandSelect.value = previous;
+}
+
+async function loadMakes(){
+  try{
+    setStatus("Loading manufacturer list…");
+    const response = await fetch(API + "GetAllMakes?format=json");
+    if(!response.ok) throw new Error("Request failed");
+    const data = await response.json();
+    allMakes = (data.Results || []).filter(item => item.MakeName);
+    allMakes.sort((a,b) => a.MakeName.localeCompare(b.MakeName));
+    renderMakes(allMakes);
+    setStatus("Ready. " + allMakes.length.toLocaleString() + " manufacturers loaded.");
+    carResults.innerHTML = '<div class="empty">Select a manufacturer above to see its models.</div>';
+  }catch(error){
+    setStatus("Could not load the database. Check your internet connection and refresh the page.");
+    carResults.innerHTML = '<div class="empty">The vehicle database could not be reached right now. Please try again later.</div>';
+  }
+}
+
+brandSearch.addEventListener("input", () => {
+  const query = brandSearch.value.trim().toLowerCase();
+  renderMakes(allMakes.filter(make => make.MakeName.toLowerCase().includes(query)));
+});
+
+brandSelect.addEventListener("change", loadModels);
+
+async function loadModels(){
+  const make = brandSelect.value;
+  currentModels = [];
+  modelSearch.value = "";
+  modelSearch.disabled = !make;
+  carResults.innerHTML = "";
+  if(!make){
+    setStatus("Choose a manufacturer to load its models.");
+    carResults.innerHTML = '<div class="empty">Select a manufacturer above.</div>';
+    return;
+  }
+  setStatus("Loading models for " + make + "…");
+  carResults.innerHTML = '<div class="empty">Please wait while models load.</div>';
+  try{
+    const response = await fetch(API + "GetModelsForMake/" + encodeURIComponent(make) + "?format=json");
+    if(!response.ok) throw new Error("Request failed");
+    const data = await response.json();
+    currentModels = (data.Results || []).filter(item => item.Model_Name);
+    currentModels.sort((a,b) => a.Model_Name.localeCompare(b.Model_Name));
+    renderModels(currentModels);
+    setStatus(currentModels.length
+      ? currentModels.length.toLocaleString() + " models found for " + make + "."
+      : "No models were returned for " + make + ".");
+  }catch(error){
+    setStatus("Could not load models for " + make + ". Please try again.");
+    carResults.innerHTML = '<div class="empty">Model data is temporarily unavailable.</div>';
+  }
+}
+
+function renderModels(models){
+  carResults.innerHTML = "";
+  if(!models.length){
+    carResults.innerHTML = '<div class="empty">No matching models found.</div>';
+    return;
+  }
+  models.forEach(model => {
+    const name = model.Model_Name;
+    const make = model.Make_Name || brandSelect.value;
+    const card = document.createElement("article");
+    card.className = "card";
+    const tag = document.createElement("div");
+    tag.className = "tag";
+    tag.textContent = make;
+    const title = document.createElement("h3");
+    title.textContent = name;
+    const desc = document.createElement("p");
+    desc.textContent = "Manufacturer model listing";
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
+    const add = document.createElement("button");
+    add.className = "btn";
+    add.textContent = "ADD TO COMPARE";
+    add.addEventListener("click", () => addToCompare(make, name));
+    actions.appendChild(add);
+    card.append(tag,title,desc,actions);
+    carResults.appendChild(card);
+  });
+}
+
+modelSearch.addEventListener("input", () => {
+  const query = modelSearch.value.trim().toLowerCase();
+  renderModels(currentModels.filter(model => model.Model_Name.toLowerCase().includes(query)));
+});
+
+function addToCompare(make, model){
+  const item = {make, model};
+  selectedCars.push(item);
+  if(selectedCars.length > 2) selectedCars.shift();
+  updateCompareOptions();
+  if(selectedCars.length === 1) compareOne.value = "0";
+  if(selectedCars.length === 2){
+    compareOne.value = "0";
+    compareTwo.value = "1";
+  }
+  compareResult.textContent = "Added " + make + " " + model + " to your comparison.";
+}
+
+function updateCompareOptions(){
+  [compareOne,compareTwo].forEach((select,index) => {
+    const current = select.value;
+    select.innerHTML = '<option value="">Choose car ' + (index+1) + '</option>';
+    selectedCars.forEach((car,i) => {
+      const option = document.createElement("option");
+      option.value = String(i);
+      option.textContent = car.make + " " + car.model;
+      select.appendChild(option);
+    });
+    if(current !== "" && Number(current) < selectedCars.length) select.value = current;
+  });
+}
+
+document.getElementById("compareButton").addEventListener("click", () => {
+  if(compareOne.value === "" || compareTwo.value === ""){
+    compareResult.textContent = "Please add or choose two cars first. Use ADD TO COMPARE on the model cards.";
+    return;
+  }
+  if(compareOne.value === compareTwo.value){
+    compareResult.textContent = "Choose two different cars to compare.";
+    return;
+  }
+  const first = selectedCars[Number(compareOne.value)];
+  const second = selectedCars[Number(compareTwo.value)];
+  compareResult.textContent = first.make + " " + first.model + "  VS  " + second.make + " " + second.model + ". The database currently supplies model listings; detailed specifications can be added in the next stage.";
+});
+
+let votes = {BMW:0, Mercedes:0};
+try{
+  const saved = JSON.parse(localStorage.getItem("kyd_demo_votes") || "{}");
+  votes.BMW = Number(saved.BMW) || 0;
+  votes.Mercedes = Number(saved.Mercedes) || 0;
+}catch(error){}
+function renderVotes(){
+  document.getElementById("bmwVotes").textContent = votes.BMW.toLocaleString();
+  document.getElementById("mercVotes").textContent = votes.Mercedes.toLocaleString();
+}
+function castVote(choice){
+  votes[choice]++;
+  try{localStorage.setItem("kyd_demo_votes",JSON.stringify(votes));}catch(error){}
+  renderVotes();
+  document.getElementById("voteStatus").textContent = "Your demo vote for " + choice + " has been saved on this device.";
+}
+document.getElementById("voteBMW").addEventListener("click",()=>castVote("BMW"));
+document.getElementById("voteMerc").addEventListener("click",()=>castVote("Mercedes"));
+renderVotes();
+loadMakes();
+</script>
+</body>
+</html>
